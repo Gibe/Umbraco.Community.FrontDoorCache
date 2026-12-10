@@ -64,26 +64,33 @@ public sealed class PurgeFrontDoorPathsAction : ActionBase<PurgeFrontDoorPathsSe
 
         try
         {
+            context.LogInfo($"Purging paths {string.Join(", ", paths)}");
             await FrontDoorClientFactory.PurgeAsync(connectionSettings, _credentials.Value, paths, cancellationToken);
+            context.LogInfo("Purged paths successfully");
         }
         catch (AuthenticationFailedException ex)
         {
+            context.LogError($"{ex.Message}");
             return ActionResult.Failed(ex, StepRunErrorCategory.Authentication);
         }
         catch (RequestFailedException ex) when (ex.Status is 401 or 403)
         {
+            context.LogError($"{ex.Message}");
             return ActionResult.Failed(ex, StepRunErrorCategory.Authentication);
         }
         catch (RequestFailedException ex) when (ex.Status == 429)
         {
+            context.LogError($"{ex.Message}");
             return ActionResult.Failed(ex, StepRunErrorCategory.RateLimiting);
         }
         catch (RequestFailedException ex)
         {
+            context.LogError($"{ex.Message}");
             return ActionResult.Failed(ex, StepRunErrorCategory.ServiceUnavailable);
         }
         catch (Exception ex)
         {
+            context.LogError($"{ex.Message}");
             return ActionResult.Failed(ex, StepRunErrorCategory.Unknown);
         }
 

@@ -5,8 +5,8 @@ Azure Front Door cache purging for [Umbraco Automate](https://umbraco.com/produc
 Exposes an "Azure Front Door" Connection and three Actions you can use in any Automate automation:
 
 - **Purge Front Door Path(s)** - takes a content key, resolves every URL for that content item (across all of its cultures), and purges them. The Content Key field supports `${...}` runtime bindings, so it can be wired to a trigger's output (e.g. bind to a Content Published trigger's `content.key`).
+- **Purge Front Door Media Path(s)** - takes a media key, resolves every URL for that media item (across all of its cultures), and purges each one's containing folder as a wildcard (so cropped/processed variants of the same file are cleared too). The Media Key field supports `${...}` runtime bindings, so it can be wired to a trigger's output (e.g. bind to a Media Saved trigger's `media.key`).
 - **Purge Front Door (All)** - wildcard-purges the entire endpoint (`/*`).
-- **Get Content or Media URL** - resolves the absolute URL (and just the path) for a content or media item by key, for a single culture. Doesn't call Front Door and needs no connection - useful for media, or when you need the URL itself rather than a purge.
 
 ## Install
 
@@ -39,7 +39,7 @@ The Entra ID credentials are **not** entered in the backoffice - they're read fr
 As with any secret, prefer environment variables, User Secrets, or Azure Key Vault over committing `ClientSecret` to `appsettings.json` directly.
 
 1. In the Umbraco backoffice, go to **Automate > Connections > Create**, choose **Azure Front Door**, and fill in Subscription ID, Resource Group Name, Front Door Profile Name and Endpoint Name. Use **Test Connection** to confirm - this also verifies the credentials configured above.
-2. Create or edit an automation, add a **Purge Front Door Path(s)** and/or **Purge Front Door (All)** action step, select the connection created above, and (for Purge Front Door Path(s)) either enter a static content key or bind the Content Key field to a trigger output.
+2. Create or edit an automation, add a **Purge Front Door Path(s)**, **Purge Front Door Media Path(s)** and/or **Purge Front Door (All)** action step, select the connection created above, and (for the Path(s) actions) either enter a static key or bind the Content Key/Media Key field to a trigger output.
 
 ## Relationship to Umbraco.Community.FrontDoorCache
 
