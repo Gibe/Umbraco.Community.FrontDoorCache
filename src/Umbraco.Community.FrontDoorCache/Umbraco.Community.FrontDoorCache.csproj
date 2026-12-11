@@ -26,6 +26,10 @@
 
     <ItemGroup>
         <Content Include="appsettings-schema.UmbracoCommunityFrontDoorCache.json" PackagePath="" />
+        <None Include="buildTransitive\**">
+            <Pack>True</Pack>
+            <PackagePath>buildTransitive</PackagePath>
+        </None>
         <None Include="..\..\FrontDoorCache.png">
             <Pack>True</Pack>
             <PackagePath>\</PackagePath>
